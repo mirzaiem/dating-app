@@ -1,0 +1,17 @@
+# Multi-stage production build for the DateAI backend
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY apps/backend/package.json ./
+RUN npm install --legacy-peer-deps --ignore-scripts
+COPY apps/backend /app
+RUN npx tsc -p tsconfig.build.json
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY apps/backend/.env.example ./.env
+
+EXPOSE 3000
+CMD ["node", "dist/main.js"]

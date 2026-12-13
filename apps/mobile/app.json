@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "DateAI",
+    "slug": "date-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "bundleIdentifier": "com.dateai.app",
+      "buildNumber": "1.0.0",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "DateAI uses your location to show nearby profiles.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "DateAI uses your location to show nearby profiles.",
+        "NSPhotoLibraryUsageDescription": "DateAI needs access to your photos to upload profile pictures.",
+        "NSCameraUsageDescription": "DateAI needs access to your camera to take profile pictures.",
+        "NSMicrophoneUsageDescription": "DateAI needs access to your microphone for voice messages."
+      }
+    },
+    "android": {
+      "package": "com.dateai.app",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "RECORD_AUDIO",
+        "INTERNET"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-location",
+      "expo-image-picker",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "apiBaseUrl": "http://10.0.2.2:3000",
+      "eas": { "projectId": "date-ai" }
+    }
+  }
+}

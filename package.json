@@ -1,0 +1,20 @@
+{
+  "name": "dating-platform",
+  "private": true,
+  "description": "Cross-platform mobile dating application with React Native, Expo, and NestJS backend",
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm install",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "test": "npm --workspace apps/backend test && npm --workspace apps/mobile test",
+    "lint": "npm --workspace apps/backend run lint && npm --workspace apps/mobile run lint"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
